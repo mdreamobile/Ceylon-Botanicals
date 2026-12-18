@@ -59,6 +59,17 @@ function sanitizeImageUrl(rawUrl) {
   }
 }
 
+function sanitizeSocialUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== "string") return "";
+  const trimmed = rawUrl.trim();
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.toString() : "";
+  } catch {
+    return "";
+  }
+}
+
 function showLoginBanner(message, type = "error") {
   const banner = document.getElementById("login-error");
   if (!banner) return;
@@ -131,7 +142,11 @@ async function loadSettings() {
           whatsapp: "94772567447",
           currency: "LKR",
           email: "hello@ceylonbotanicals.lk",
-          address: "Colombo 07, Sri Lanka"
+          address: "Colombo 07, Sri Lanka",
+          facebook: "https://facebook.com/ceylonbotanicals.lk",
+          instagram: "https://instagram.com/ceylonbotanicals.lk",
+          tiktok: "https://tiktok.com/@ceylonbotanicals.lk",
+          youtube: "https://youtube.com/@ceylonbotanicals"
         };
 
     document.getElementById("set-brand").value = data.brandName || "";
@@ -139,6 +154,10 @@ async function loadSettings() {
     document.getElementById("set-currency").value = data.currency || "LKR";
     document.getElementById("set-email").value = data.email || "";
     document.getElementById("set-address").value = data.address || "";
+    document.getElementById("set-facebook").value = data.facebook || "";
+    document.getElementById("set-instagram").value = data.instagram || "";
+    document.getElementById("set-tiktok").value = data.tiktok || "";
+    document.getElementById("set-youtube").value = data.youtube || "";
   } catch (err) {
     console.warn("Could not load settings:", err.message);
   }
@@ -148,7 +167,6 @@ async function initAdmin() {
   await Promise.all([loadProducts(), loadSettings()]);
 }
 
-// Strict Firebase Auth state listener (sole auth source)
 onAuthStateChanged(auth, async (user) => {
   const loginView = document.getElementById("login-view");
   const dashboardView = document.getElementById("dashboard-view");
@@ -165,7 +183,6 @@ onAuthStateChanged(auth, async (user) => {
   }
 });
 
-// Window bindings for inline handlers
 window.togglePasswordVisibility = function () {
   const input = document.getElementById("login-password");
   const icon = document.getElementById("toggle-pass-icon");
@@ -289,6 +306,10 @@ window.handleSaveSettings = async function (event) {
     currency: document.getElementById("set-currency").value.trim().toUpperCase(),
     email: document.getElementById("set-email").value.trim(),
     address: document.getElementById("set-address").value.trim(),
+    facebook: sanitizeSocialUrl(document.getElementById("set-facebook").value),
+    instagram: sanitizeSocialUrl(document.getElementById("set-instagram").value),
+    tiktok: sanitizeSocialUrl(document.getElementById("set-tiktok").value),
+    youtube: sanitizeSocialUrl(document.getElementById("set-youtube").value),
     updatedAt: new Date().toISOString()
   };
 

@@ -11,7 +11,6 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Navbar -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#hero" class="logo">
@@ -41,7 +40,6 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
   <section class="hero" id="hero">
     <div class="container hero-grid">
       <div class="hero-content">
@@ -87,7 +85,7 @@
             <div class="floating-card-meta">
               <span class="pill-tag">Bestseller</span>
               <h3>Gotu Kola Glow Serum</h3>
-              <p>30 ml • All Skin Types</p>
+              <p>30 ml &bull; All Skin Types</p>
               <div class="floating-price">LKR 4,850</div>
             </div>
           </div>
@@ -96,7 +94,6 @@
     </div>
   </section>
 
-  <!-- Showcase / Category Gallery -->
   <section class="showcase-section" id="showcase">
     <div class="container">
       <div class="section-header">
@@ -149,7 +146,6 @@
     </div>
   </section>
 
-  <!-- Filter Bar & Products Grid -->
   <section class="products-section" id="products">
     <div class="container">
       <div class="section-header">
@@ -187,7 +183,6 @@
     </div>
   </section>
 
-  <!-- About Section -->
   <section class="about-section" id="about">
     <div class="container about-grid">
       <div class="about-content">
@@ -217,7 +212,6 @@
     </div>
   </section>
 
-  <!-- Contact Section -->
   <section class="contact-section" id="contact">
     <div class="container contact-grid">
       <div class="contact-info">
@@ -230,9 +224,18 @@
           <li><i class="fa-solid fa-envelope"></i> <span id="store-email">hello@ceylonbotanicals.lk</span></li>
         </ul>
         <div class="social-links">
-          <a href="https://facebook.com/ceylonbotanicals.lk" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="https://instagram.com/ceylonbotanicals.lk" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://tiktok.com/@ceylonbotanicals.lk" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="https://facebook.com/ceylonbotanicals.lk" id="social-facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="https://instagram.com/ceylonbotanicals.lk" id="social-instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="https://tiktok.com/@ceylonbotanicals.lk" id="social-tiktok" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <i class="fa-brands fa-tiktok"></i>
+          </a>
+          <a href="https://youtube.com/@ceylonbotanicals" id="social-youtube" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <i class="fa-brands fa-youtube"></i>
+          </a>
         </div>
       </div>
 
@@ -256,7 +259,6 @@
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
       <p>&copy; <span id="year">2026</span> Ceylon Botanicals. All rights reserved.</p>
@@ -264,12 +266,10 @@
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Button -->
   <a href="https://wa.me/94772567447?text=Hi%20Ceylon%20Botanicals%2C%20I%20would%20like%20help%20choosing%20skincare." class="whatsapp-float" id="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
-  <!-- Sliding Cart Drawer -->
   <div class="cart-overlay" id="cart-overlay" onclick="window.toggleCart(false)"></div>
   <aside class="cart-drawer" id="cart-drawer" aria-hidden="true">
     <div class="cart-header">
@@ -286,7 +286,7 @@
       </div>
       <div class="checkout-fields">
         <input type="text" id="cust-name" placeholder="Full Name" />
-        <input type="text" id="cust-address" placeholder="Delivery Address & City" />
+        <input type="text" id="cust-address" placeholder="Delivery Address &amp; City" />
       </div>
       <button class="btn btn-primary btn-full" onclick="window.checkoutWhatsApp()">
         <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
@@ -294,7 +294,6 @@
     </div>
   </aside>
 
-  <!-- Product Details Modal -->
   <div class="modal-overlay" id="product-modal" aria-hidden="true" onclick="window.handleModalBackdrop(event)">
     <div class="modal-card">
       <button class="icon-close modal-close" onclick="window.closeProductModal()" aria-label="Close modal">&times;</button>

@@ -20,7 +20,6 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-// Showcase card -> filter pill mapping
 const categoryMap = {
   "Botanical Care": "Cleansers",
   "Serums": "Serums",
@@ -28,16 +27,18 @@ const categoryMap = {
   "Gift Sets": "Moisturizers"
 };
 
-// Default store config (overridden if Firestore settings/storeConfig exists)
 let storeConfig = {
   brandName: "Ceylon Botanicals",
   whatsapp: "94772567447",
   currency: "LKR",
   address: "Colombo 07, Sri Lanka",
-  email: "hello@ceylonbotanicals.lk"
+  email: "hello@ceylonbotanicals.lk",
+  facebook: "https://facebook.com/ceylonbotanicals.lk",
+  instagram: "https://instagram.com/ceylonbotanicals.lk",
+  tiktok: "https://tiktok.com/@ceylonbotanicals.lk",
+  youtube: "https://youtube.com/@ceylonbotanicals"
 };
 
-// Fallback sample catalog if Firestore collection is empty
 const sampleProducts = [
   {
     id: "cb-01",
@@ -111,6 +112,29 @@ function sanitizeImageUrl(rawUrl) {
   }
 }
 
+function sanitizeSocialUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== "string") return "";
+  const trimmed = rawUrl.trim();
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.toString() : "";
+  } catch {
+    return "";
+  }
+}
+
+function applySocialLink(elementId, rawUrl) {
+  const el = document.getElementById(elementId);
+  if (!el) return;
+  const clean = sanitizeSocialUrl(rawUrl);
+  if (clean) {
+    el.href = clean;
+    el.classList.remove("hidden");
+  } else {
+    el.classList.add("hidden");
+  }
+}
+
 function formatPrice(amount) {
   const num = Number(amount) || 0;
   return `${storeConfig.currency} ${num.toLocaleString("en-LK")}`;
@@ -137,6 +161,11 @@ async function loadStoreConfig() {
   if (waFloat) {
     waFloat.href = `https://wa.me/${encodeURIComponent(storeConfig.whatsapp)}?text=${encodeURIComponent("Hi Ceylon Botanicals, I would like help choosing skincare.")}`;
   }
+
+  applySocialLink("social-facebook", storeConfig.facebook);
+  applySocialLink("social-instagram", storeConfig.instagram);
+  applySocialLink("social-tiktok", storeConfig.tiktok);
+  applySocialLink("social-youtube", storeConfig.youtube);
 }
 
 async function loadProducts() {
@@ -272,7 +301,6 @@ function setupShowcaseInteractions() {
   });
 }
 
-// Global window handlers
 window.filterByCategory = function (cat) {
   activeCategory = cat;
   document.querySelectorAll("#category-pills .pill").forEach((btn) => {

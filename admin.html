@@ -11,7 +11,6 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="admin-body">
-  <!-- Login View -->
   <main class="login-wrapper" id="login-view">
     <div class="login-card">
       <div class="login-brand">
@@ -57,7 +56,6 @@
     </div>
   </main>
 
-  <!-- Authenticated Dashboard View -->
   <section class="dashboard-shell hidden" id="dashboard-view">
     <div class="container">
       <div class="dash-topbar">
@@ -82,7 +80,6 @@
         </button>
       </div>
 
-      <!-- Tab 1: Products -->
       <div id="tab-products">
         <div class="admin-panel">
           <h2 id="form-heading" style="margin-bottom: 16px;">Add New Product</h2>
@@ -160,10 +157,9 @@
         </div>
       </div>
 
-      <!-- Tab 2: Settings -->
       <div id="tab-settings" class="hidden">
         <div class="admin-panel">
-          <h2 style="margin-bottom: 16px;">Shop &amp; WhatsApp Settings</h2>
+          <h2 style="margin-bottom: 16px;">Shop, WhatsApp &amp; Social Links</h2>
           <form id="settings-form" onsubmit="window.handleSaveSettings(event)">
             <div class="admin-form-grid">
               <div class="form-group">
@@ -185,6 +181,22 @@
               <div class="form-group full-span">
                 <label for="set-address">Store Address / City</label>
                 <input type="text" id="set-address" required placeholder="Colombo 07, Sri Lanka" />
+              </div>
+              <div class="form-group">
+                <label for="set-facebook"><i class="fa-brands fa-facebook-f"></i> Facebook URL</label>
+                <input type="url" id="set-facebook" placeholder="https://facebook.com/ceylonbotanicals.lk" />
+              </div>
+              <div class="form-group">
+                <label for="set-instagram"><i class="fa-brands fa-instagram"></i> Instagram URL</label>
+                <input type="url" id="set-instagram" placeholder="https://instagram.com/ceylonbotanicals.lk" />
+              </div>
+              <div class="form-group">
+                <label for="set-tiktok"><i class="fa-brands fa-tiktok"></i> TikTok URL</label>
+                <input type="url" id="set-tiktok" placeholder="https://tiktok.com/@ceylonbotanicals.lk" />
+              </div>
+              <div class="form-group">
+                <label for="set-youtube"><i class="fa-brands fa-youtube"></i> YouTube URL</label>
+                <input type="url" id="set-youtube" placeholder="https://youtube.com/@ceylonbotanicals" />
               </div>
             </div>
             <div style="margin-top: 18px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
