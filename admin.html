@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Ceylon Botanicals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-body">
+  <!-- Login View -->
+  <main class="login-wrapper" id="login-view">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="logo-icon"><i class="fa-solid fa-leaf"></i></div>
+        <h1>Ceylon Botanicals</h1>
+        <p>Admin Portal &bull; Secure Firebase Sign In</p>
+      </div>
+
+      <div id="login-error" class="login-alert" role="alert" aria-live="polite"></div>
+
+      <form id="login-form" onsubmit="window.handleLogin(event)">
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label for="login-email">Admin Email</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-envelope field-icon"></i>
+            <input type="email" id="login-email" required placeholder="admin@ceylonbotanicals.lk" autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 18px;">
+          <label for="login-password">Password</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-lock field-icon"></i>
+            <input type="password" id="login-password" required placeholder="Enter password" autocomplete="current-password" />
+            <button type="button" class="toggle-pass-btn" aria-label="Toggle password visibility" onclick="window.togglePasswordVisibility()">
+              <i class="fa-solid fa-eye" id="toggle-pass-icon"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="login-submit-btn">
+          <span id="login-btn-text">Login to Dashboard</span>
+        </button>
+
+        <div class="forgot-pass-row">
+          <button type="button" id="reset-pass-btn" class="reset-link-btn" onclick="window.handlePasswordReset()">
+            Forgot Password? Send Reset Email
+          </button>
+        </div>
+      </form>
+
+      <a href="index.html" class="admin-back-link">&larr; Back to Storefront</a>
+    </div>
+  </main>
+
+  <!-- Authenticated Dashboard View -->
+  <section class="dashboard-shell hidden" id="dashboard-view">
+    <div class="container">
+      <div class="dash-topbar">
+        <div>
+          <h1 style="font-family: 'Playfair Display', serif; font-size: 1.55rem;">Ceylon Botanicals Admin</h1>
+          <p style="color: var(--text-muted); font-size: 0.88rem;" id="admin-user-email">Signed in</p>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href="index.html" class="btn btn-outline btn-sm">View Storefront</a>
+          <button class="btn btn-danger btn-sm" onclick="window.handleLogout()">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </button>
+        </div>
+      </div>
+
+      <div class="dash-tabs">
+        <button class="tab-btn active" id="tab-products-btn" onclick="window.switchTab('products')">
+          <i class="fa-solid fa-box-open"></i> Manage Products
+        </button>
+        <button class="tab-btn" id="tab-settings-btn" onclick="window.switchTab('settings')">
+          <i class="fa-solid fa-gear"></i> Shop &amp; WhatsApp Settings
+        </button>
+      </div>
+
+      <!-- Tab 1: Products -->
+      <div id="tab-products">
+        <div class="admin-panel">
+          <h2 id="form-heading" style="margin-bottom: 16px;">Add New Product</h2>
+          <form id="product-form" onsubmit="window.handleSaveProduct(event)">
+            <input type="hidden" id="prod-id" />
+            <div class="admin-form-grid">
+              <div class="form-group">
+                <label for="prod-name">Product Name</label>
+                <input type="text" id="prod-name" required placeholder="e.g. Gotu Kola Glow Serum" />
+              </div>
+
+              <div class="form-group">
+                <label for="prod-category">Category</label>
+                <select id="prod-category" required>
+                  <option value="Cleansers">Cleansers</option>
+                  <option value="Serums">Serums</option>
+                  <option value="Moisturizers">Moisturizers</option>
+                  <option value="SPF">SPF</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="prod-price">Price (LKR)</label>
+                <input type="number" id="prod-price" required min="0" step="1" placeholder="4850" />
+              </div>
+
+              <div class="form-group">
+                <label for="prod-skin-type">Skin Type</label>
+                <input type="text" id="prod-skin-type" required placeholder="e.g. All Skin Types / Oily" />
+              </div>
+
+              <div class="form-group">
+                <label for="prod-volume">Volume (ml)</label>
+                <input type="text" id="prod-volume" required placeholder="e.g. 30 ml" />
+              </div>
+
+              <div class="form-group">
+                <label for="prod-image">Image URL (HTTPS or Google Drive)</label>
+                <input type="url" id="prod-image" required placeholder="https://..." />
+              </div>
+
+              <div class="form-group full-span">
+                <label for="prod-desc">Description</label>
+                <textarea id="prod-desc" rows="3" required placeholder="Key botanical ingredients and benefits..."></textarea>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-primary" id="save-prod-btn">Save Product</button>
+              <button type="button" class="btn btn-outline hidden" id="cancel-edit-btn" onclick="window.resetProductForm()">Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-panel">
+          <h2 style="margin-bottom: 14px;">Product Inventory</h2>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Skin Type</th>
+                  <th>Volume</th>
+                  <th>Price</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-tbody">
+                <tr><td colspan="7" style="text-align: center; color: var(--text-muted);">Loading products...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Settings -->
+      <div id="tab-settings" class="hidden">
+        <div class="admin-panel">
+          <h2 style="margin-bottom: 16px;">Shop &amp; WhatsApp Settings</h2>
+          <form id="settings-form" onsubmit="window.handleSaveSettings(event)">
+            <div class="admin-form-grid">
+              <div class="form-group">
+                <label for="set-brand">Brand Name</label>
+                <input type="text" id="set-brand" required placeholder="Ceylon Botanicals" />
+              </div>
+              <div class="form-group">
+                <label for="set-whatsapp">WhatsApp Number (No +)</label>
+                <input type="text" id="set-whatsapp" required placeholder="94772567447" />
+              </div>
+              <div class="form-group">
+                <label for="set-currency">Currency Code</label>
+                <input type="text" id="set-currency" required placeholder="LKR" />
+              </div>
+              <div class="form-group">
+                <label for="set-email">Contact Email</label>
+                <input type="email" id="set-email" required placeholder="hello@ceylonbotanicals.lk" />
+              </div>
+              <div class="form-group full-span">
+                <label for="set-address">Store Address / City</label>
+                <input type="text" id="set-address" required placeholder="Colombo 07, Sri Lanka" />
+              </div>
+            </div>
+            <div style="margin-top: 18px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-primary" id="save-settings-btn">Save Settings</button>
+              <span id="settings-status" style="font-size: 0.88rem; color: var(--secondary);"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

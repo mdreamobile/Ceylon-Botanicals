@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ceylon Botanicals | Pure Sri Lankan Skincare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-leaf"></i></span>
+        <span class="logo-text">Ceylon <span>Botanicals</span></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#products">Shop</a>
+        <a href="#showcase">Collections</a>
+        <a href="#about">Our Story</a>
+        <a href="#contact">Contact</a>
+        <a href="admin.html" class="admin-badge">
+          <i class="fa-solid fa-shield-halved"></i> Admin
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cart-btn" id="open-cart-btn" aria-label="Open shopping cart" onclick="window.toggleCart(true)">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+        <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false" onclick="window.toggleMobileMenu()">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="hero-badge"><i class="fa-solid fa-sparkles"></i> Island-Sourced Botanical Skincare</span>
+        <h1 class="hero-title">
+          Radiant Skin, <span class="gradient-text">Powered by Ceylon</span>
+        </h1>
+        <p class="hero-subtitle">
+          Small-batch cleansers, concentrated serums, and daily SPF crafted in Colombo using cold-pressed Sri Lankan botanicals for tropical climates.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#products" class="btn btn-primary">
+            <i class="fa-solid fa-bag-shopping"></i> Shop Skincare
+          </a>
+          <a href="#showcase" class="btn btn-outline">
+            Explore Collections
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>100%</strong>
+            <span>Vegan &amp; Cruelty-Free</span>
+          </div>
+          <div class="stat-item">
+            <strong>48h</strong>
+            <span>Island-wide Delivery</span>
+          </div>
+          <div class="stat-item">
+            <strong>Colombo</strong>
+            <span>Dermatologist Tested</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="floating-card">
+          <div class="floating-card-inner">
+            <img
+              src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80"
+              alt="Ceylon Botanicals Vitamin C & Gotu Kola Glow Serum"
+              class="hero-product-img"
+            />
+            <div class="floating-card-meta">
+              <span class="pill-tag">Bestseller</span>
+              <h3>Gotu Kola Glow Serum</h3>
+              <p>30 ml • All Skin Types</p>
+              <div class="floating-price">LKR 4,850</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showcase / Category Gallery -->
+  <section class="showcase-section" id="showcase">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Curated Rituals</span>
+        <h2>Shop by Collection</h2>
+        <p>Select a ritual card below to jump straight to matching formulas.</p>
+      </div>
+
+      <div class="showcase-grid" id="showcase-grid">
+        <div class="showcase-card" role="button" tabindex="0" data-showcase="Botanical Care" aria-label="Filter by Botanical Care">
+          <div class="showcase-img-wrap">
+            <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=700&q=80" alt="Botanical Care Cleansers" />
+          </div>
+          <div class="showcase-info">
+            <h3>Botanical Care</h3>
+            <span>Gentle Cleansers &rarr;</span>
+          </div>
+        </div>
+
+        <div class="showcase-card" role="button" tabindex="0" data-showcase="Serums" aria-label="Filter by Serums">
+          <div class="showcase-img-wrap">
+            <img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=700&q=80" alt="Active Botanical Serums" />
+          </div>
+          <div class="showcase-info">
+            <h3>Serums</h3>
+            <span>Targeted Treatments &rarr;</span>
+          </div>
+        </div>
+
+        <div class="showcase-card" role="button" tabindex="0" data-showcase="Sun Protection" aria-label="Filter by Sun Protection">
+          <div class="showcase-img-wrap">
+            <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=700&q=80" alt="Sun Protection SPF" />
+          </div>
+          <div class="showcase-info">
+            <h3>Sun Protection</h3>
+            <span>Weightless Daily SPF &rarr;</span>
+          </div>
+        </div>
+
+        <div class="showcase-card" role="button" tabindex="0" data-showcase="Gift Sets" aria-label="Filter by Gift Sets">
+          <div class="showcase-img-wrap">
+            <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=700&q=80" alt="Botanical Gift Sets" />
+          </div>
+          <div class="showcase-info">
+            <h3>Gift Sets</h3>
+            <span>Moisturizers &amp; Bundles &rarr;</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Bar & Products Grid -->
+  <section class="products-section" id="products">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Live Catalog</span>
+        <h2>Our Skincare Formulas</h2>
+        <p>Synced live from our Colombo botanical apothecary.</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search by product, skin type, or ingredient..."
+            oninput="window.handleSearch(this.value)"
+          />
+        </div>
+
+        <div class="category-pills" id="category-pills">
+          <button class="pill active" data-category="All" onclick="window.filterByCategory('All')">All</button>
+          <button class="pill" data-category="Cleansers" onclick="window.filterByCategory('Cleansers')">Cleansers</button>
+          <button class="pill" data-category="Serums" onclick="window.filterByCategory('Serums')">Serums</button>
+          <button class="pill" data-category="Moisturizers" onclick="window.filterByCategory('Moisturizers')">Moisturizers</button>
+          <button class="pill" data-category="SPF" onclick="window.filterByCategory('SPF')">SPF</button>
+        </div>
+      </div>
+
+      <div class="products-grid" id="products-grid">
+        <div class="loading-state">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          <p>Loading skincare catalog...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section" id="about">
+    <div class="container about-grid">
+      <div class="about-content">
+        <span class="section-eyebrow">Our Philosophy</span>
+        <h2>Rooted in Sri Lankan Heritage, Formulated for Today</h2>
+        <p>
+          Ceylon Botanicals blends traditional Ayurvedic botanicals—like Gotu Kola, Virgin Coconut, and White Tea—with modern clinical actives including Niacinamide, Hyaluronic Acid, and broad-spectrum mineral UV filters.
+        </p>
+        <div class="about-features">
+          <div class="feature-card">
+            <i class="fa-solid fa-droplet"></i>
+            <h4>Humidity-Balanced</h4>
+            <p>Fast-absorbing textures designed specifically for tropical heat and moisture.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fa-solid fa-seedling"></i>
+            <h4>Ethically Sourced</h4>
+            <p>Direct farm partnerships across Matara, Kandy, and Kurunegala.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fa-brands fa-whatsapp"></i>
+            <h4>Direct WhatsApp Care</h4>
+            <p>Personalized routine guidance and fast island-wide cash-on-delivery orders.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <span class="section-eyebrow">Get in Touch</span>
+        <h2>Skin Consultation &amp; Orders</h2>
+        <p>Need help building your morning or evening routine? Send us a message directly via WhatsApp or email.</p>
+        <ul class="contact-list">
+          <li><i class="fa-solid fa-location-dot"></i> <span id="store-address">Colombo 07, Sri Lanka</span></li>
+          <li><i class="fa-brands fa-whatsapp"></i> <span id="store-phone-display">+94 77 256 7447</span></li>
+          <li><i class="fa-solid fa-envelope"></i> <span id="store-email">hello@ceylonbotanicals.lk</span></li>
+        </ul>
+        <div class="social-links">
+          <a href="https://facebook.com/ceylonbotanicals.lk" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://instagram.com/ceylonbotanicals.lk" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://tiktok.com/@ceylonbotanicals.lk" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contact-form" onsubmit="window.handleContactSubmit(event)">
+        <div class="form-group">
+          <label for="contact-name">Your Name</label>
+          <input type="text" id="contact-name" required placeholder="e.g. Nimali Perera" />
+        </div>
+        <div class="form-group">
+          <label for="contact-phone">Phone / WhatsApp</label>
+          <input type="tel" id="contact-phone" required placeholder="077 123 4567" />
+        </div>
+        <div class="form-group">
+          <label for="contact-message">Skin Goal or Question</label>
+          <textarea id="contact-message" rows="4" required placeholder="Tell us your skin type or product inquiry..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">
+          <i class="fa-brands fa-whatsapp"></i> Send via WhatsApp
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Ceylon Botanicals. All rights reserved.</p>
+      <a href="admin.html" class="footer-admin-link">Admin Portal</a>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/94772567447?text=Hi%20Ceylon%20Botanicals%2C%20I%20would%20like%20help%20choosing%20skincare." class="whatsapp-float" id="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Sliding Cart Drawer -->
+  <div class="cart-overlay" id="cart-overlay" onclick="window.toggleCart(false)"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true">
+    <div class="cart-header">
+      <h3><i class="fa-solid fa-bag-shopping"></i> Your Bag</h3>
+      <button class="icon-close" onclick="window.toggleCart(false)" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <p class="empty-cart">Your bag is currently empty.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Subtotal</span>
+        <strong id="cart-total">LKR 0</strong>
+      </div>
+      <div class="checkout-fields">
+        <input type="text" id="cust-name" placeholder="Full Name" />
+        <input type="text" id="cust-address" placeholder="Delivery Address & City" />
+      </div>
+      <button class="btn btn-primary btn-full" onclick="window.checkoutWhatsApp()">
+        <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- Product Details Modal -->
+  <div class="modal-overlay" id="product-modal" aria-hidden="true" onclick="window.handleModalBackdrop(event)">
+    <div class="modal-card">
+      <button class="icon-close modal-close" onclick="window.closeProductModal()" aria-label="Close modal">&times;</button>
+      <div class="modal-grid" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
